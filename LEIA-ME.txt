@@ -1,0 +1,38 @@
+SANITTIZE V4 | ATENDIMENTO
+
+REFERÊNCIAS VISUAIS
+As opções de colchão exibem imagens dos sete tipos de serviço e dos cinco
+tamanhos da referência enviada. As imagens também aparecem no resumo,
+na proposta, na impressão e na consulta do catálogo em Admin.
+As medidas são referências e podem ser personalizadas no catálogo.
+
+INICIAR
+Extraia o ZIP e abra Iniciar.bat. É necessário Node.js 18 ou superior.
+Mantenha a janela aberta durante o uso.
+
+TELA DO CLIENTE
+Abra http://127.0.0.1:3000
+A tela apresenta o catálogo, os combos, os pacotes e a solicitação pelo
+WhatsApp. Para apartamentos e condomínios, informe condomínio, bloco e
+número do apartamento. A mensagem é enviada pelo cliente no WhatsApp.
+
+GESTÃO
+Abra http://127.0.0.1:3000/gestao
+Em Admin, configure os preços, os combos, os pacotes e os percentuais de
+desconto para Pix e dinheiro. Salve as personalizações. O desconto se aplica
+aos serviços e pacotes antes da soma do deslocamento.
+O painel continua oferecendo orçamentos, pedidos, profissionais, agenda e
+avaliações. Para registrar uma solicitação recebida pelo WhatsApp, crie um
+orçamento no painel.
+
+LIMITAÇÕES
+O login com senha solicitado não foi implementado. Esta versão é local e
+não deve ser disponibilizada como painel administrativo público.
+Os links de proposta só funcionam para o cliente quando existe uma instalação
+acessível a ele e o endereço correspondente está configurado em Admin.
+Sem endereço público, registre no painel o aceite recebido pelo WhatsApp.
+
+DADOS
+Os registros são gravados em dados/registros.json nesta pasta. Esta versão
+inicia com dados novos e não importa automaticamente registros anteriores.
+O arquivo contém dados pessoais, inclusive CPF e fotos cadastrados.
