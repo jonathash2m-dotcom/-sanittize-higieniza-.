@@ -11,6 +11,10 @@ function choices(){
     const values=[...new Set(rows.map(r=>r[key]))];
     if(!values.includes(pick[key]))pick[key]=values[0];
     const group=el('fieldset',undefined,'choice-group'),chips=el('div',undefined,'choices');group.append(el('legend',labels[index]));
+    if(key==='category'){
+      group.append(MattressReferences.categoryGroup(values,pick[key],v=>{pick[key]=v;keys.slice(index+1).forEach(k=>delete pick[k]);choices()}));
+      box.append(group);rows=rows.filter(r=>r[key]===pick[key]);return;
+    }
     if(pick.category==='Colchões'&&(key==='size'||key==='service')){
       group.append(MattressReferences.group(key,values,pick[key],v=>{pick[key]=v;keys.slice(index+1).forEach(k=>delete pick[k]);choices()}));
       box.append(group);rows=rows.filter(r=>r[key]===pick[key]);return;

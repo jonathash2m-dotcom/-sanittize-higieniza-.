@@ -34,6 +34,10 @@ function renderCatalogChoices(){
   const box=$('catalogChoices');box.replaceChildren();
   for(const [id,label] of [['category','Categoria'],['model','Modelo'],['size','Tamanho / tipo'],['service','Higienização']]){
     const group=el('fieldset',undefined,'choice-group');group.append(el('legend',label));
+    if(id==='category'){
+      group.append(MattressReferences.categoryGroup([...$(id).options].map(o=>o.value),$(id).value,v=>{$(id).value=v;$(id).dispatchEvent(new Event('change'))}));
+      box.append(group);continue;
+    }
     if($('category').value==='Colchões'&&(id==='size'||id==='service')){
       group.append(MattressReferences.group(id,[...$(id).options].map(o=>o.value),$(id).value,v=>{$(id).value=v;$(id).dispatchEvent(new Event('change'))}));
       box.append(group);continue;
