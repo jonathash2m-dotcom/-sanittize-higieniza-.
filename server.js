@@ -82,10 +82,10 @@ const server=http.createServer(async(req,res)=>{
       persist();return send(res,200,q);
     }
     const files={'/':'index.html','/index.html':'index.html','/gestao':'gestao.html','/proposta':'gestao.html','/app.js':'app.js','/cliente.js':'cliente.js','/referencias.js':'referencias.js','/style.css':'style.css','/logo.png':'logo.png'};
-    for(let i=0;i<12;i++)files['/referencias/ref-'+i+'.png']='referencias/ref-'+i+'.png';
+
     if(req.method==='GET'&&files[p]){
       const f=files[p], mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png'}[path.extname(f)];
-      res.writeHead(200,{'Content-Type':mime});return fs.createReadStream(path.join(root,'public',f)).pipe(res);
+      res.writeHead(200,{'Content-Type':mime});return fs.createReadStream(path.join(root,f)).pipe(res);
     }
     send(res,404,{error:'Página não encontrada.'});
   }catch(e){send(res,e.status||500,{error:e.status?e.message:'Não foi possível concluir a operação.'})}
