@@ -1,5 +1,8 @@
 const full = ['Higienização completa','Somente assento','Assento e encosto'];
-const mattressReferences=require('./public/referencias.js');
+const mattressReferences={
+  sizes:['Solteiro 88 × 188 cm','Viúva 96 × 203 cm','Casal 138 × 188 cm','Queen 158 × 198 cm','King 193 × 203 cm'],
+  services:['Somente a parte superior do colchão','Parte superior + laterais','Colchão completo','Os dois lados','Colchão + box','Colchão + cabeceira estofada','Cama completa com partes estofadas']
+};
 const specs = {
   'Colchões': [
     ['Colchão',mattressReferences.sizes,mattressReferences.services]
