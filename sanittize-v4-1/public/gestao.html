@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanittize | Gestão de higienização</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="header-inner"><img src="/logo.png" alt="Sanittize"><div class="brand-info"><strong>Higienização e Desinfecção de Estofados</strong><span class="wellbeing">Saúde e bem-estar</span></div></div></header>
+<main class="workspace">
+<nav id="menu" aria-label="Menu principal">
+<button data-page="new">Novo orçamento</button><button data-page="quotes">Orçamentos</button><button data-page="orders">Pedidos</button><button data-page="agenda">Agenda</button><button data-page="feedback">Avaliações</button><button data-page="admin">Admin</button>
+</nav>
+<div id="notice" role="status"></div>
+<section id="new" class="page">
+<div class="intro"><div class="eyebrow">ATENDIMENTO</div><h1>Novo orçamento</h1><p>Selecione os serviços e prepare a proposta para o cliente.</p></div>
+<form id="quoteForm">
+<section class="panel"><h2>Cliente e local</h2><div class="grid">
+<label>Nome do cliente *<input id="clientName" required></label>
+<label>WhatsApp com DDD *<input id="clientPhone" type="tel" required placeholder="12 99999-9999"></label>
+<label>E-mail<input id="clientEmail" type="email"></label>
+<label>Tipo de local<select id="place"><option>Casa</option><option>Apartamento</option><option>Condomínio</option><option>Hotel</option><option>Pousada</option><option>Empresa</option><option>Outro</option></select></label>
+<label class="wide">Endereço e número *<input id="address" required></label>
+<div id="condoFields" class="grid wide" hidden>
+<label class="wide">Nome do condomínio *<input id="condominium"></label>
+<label>Bloco *<input id="block"></label><label>Número do apartamento *<input id="apartment"></label>
+</div>
+<label>Bairro<input id="district"></label><label>Cidade *<input id="city" required></label>
+</div></section>
+<section class="panel"><h2>Serviços</h2><p class="muted">Marque a combinação desejada e informe a quantidade.</p>
+<div id="catalogChoices"></div>
+<div class="grid"><label hidden>Categoria<select id="category"></select></label><label hidden>Modelo<select id="model"></select></label>
+<label hidden>Tamanho / tipo<select id="size"></select></label><label hidden>Higienização<select id="service"></select></label>
+<label>Quantidade<input id="qty" type="number" min="1" max="10000" value="1"></label>
+<label id="seatField" hidden>Lugares por veículo<input id="seats" type="number" min="1" max="1000" value="1"></label></div>
+<div class="section-head"><strong id="unitPrice">Selecione um serviço</strong><button type="button" id="addItem">+ Adicionar item</button></div>
+<div id="itemList"></div>
+<label class="check"><input type="checkbox" id="travel"> Incluir deslocamento <span id="travelLabel"></span></label>
+<p id="discountLabel" class="muted"></p>
+<div class="total"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+</section>
+<section class="panel"><h2>Agendamento e profissional</h2><div class="grid">
+<label>Data *<input id="date" type="date" required></label><label>Horário *<input id="time" type="time" required></label>
+<label>Duração estimada<select id="duration"><option value="1">1 hora</option><option value="2" selected>2 horas</option><option value="3">3 horas</option><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option></select></label>
+<label>Profissional<select id="professional"></select></label>
+<label>Pagamento<select id="payment"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito à vista</option><option>Crédito parcelado</option></select></label>
+<label class="wide">Observações<textarea id="notes" rows="3"></textarea></label></div>
+</section>
+<div class="actions"><button type="submit">Salvar orçamento</button></div>
+</form></section>
+<section id="quotes" class="page" hidden><h1>Orçamentos</h1><div id="quoteList"></div></section>
+<section id="orders" class="page" hidden><h1>Pedidos</h1><div id="orderList"></div></section>
+<section id="agenda" class="page" hidden><h1>Agenda</h1><section class="panel"><label>Consultar dia<input id="agendaDate" type="date"></label><div id="agendaList"></div></section></section>
+<section id="feedback" class="page" hidden><h1>Avaliações</h1><div id="feedbackList"></div></section>
+<section id="admin" class="page" hidden><h1>Painel do administrador</h1>
+<div class="panel"><h2>Empresa e atendimento</h2><div class="grid">
+<label>Nome da empresa<input id="aCompany"></label><label>WhatsApp<input id="aPhone"></label>
+<label>E-mail<input id="aEmail" type="email"></label><label>CNPJ<input id="aCnpj"></label>
+<label>Cidade base<input id="aCity"></label><label>Taxa de deslocamento (R$)<input id="aTravel" type="number" min="0" step=".01"></label>
+<label class="wide">Orientações e regulamento<textarea id="aTerms" rows="4"></textarea></label>
+<label>Desconto via Pix (%)<input id="aPixDiscount" type="number" min="0" max="100" step=".01"></label>
+<label>Desconto em dinheiro (%)<input id="aCashDiscount" type="number" min="0" max="100" step=".01"></label>
+<p class="muted wide">O desconto incide sobre os serviços e pacotes. O deslocamento é somado depois.</p>
+<label class="wide">Endereço público do sistema para links ao cliente<input id="aUrl" type="url" placeholder="https://seu-sistema.com"></label>
+</div><p class="muted">Sem endereço público, os links funcionam apenas neste computador.</p></div>
+<div class="panel"><h2>Profissionais</h2><div id="proList"></div><button type="button" id="addPro">+ Profissional</button></div>
+<div class="panel"><h2>Combos e pacotes</h2><p class="muted">Crie ofertas com serviços incluídos e preço fechado.</p>
+<div class="grid"><label>Tipo<select id="bundleType"><option>Combos</option><option>Pacotes</option></select></label>
+<label>Nome da oferta<input id="bundleName"></label><label class="wide">Serviços incluídos<textarea id="bundleComponents" rows="3" placeholder="Ex.: 1 sofá de 3 lugares e 4 cadeiras"></textarea></label>
+<label>Preço (R$)<input id="bundlePrice" type="number" min="0" step=".01"></label></div>
+<button type="button" id="addBundle">Adicionar oferta</button><div id="bundleList"></div></div>
+<div class="panel"><h2>Catálogo e preços</h2><p class="muted">Defina o preço de cada combinação. Itens sem preço ficam indisponíveis para orçamento. Os tamanhos são referências e podem ser personalizados.</p>
+<details><summary>Referências visuais de colchões</summary><div id="adminReferences"></div></details>
+<div class="section-head"><label>Filtrar categoria<select id="adminCategory"></select></label><button type="button" id="addCatalog">+ Item personalizado</button></div>
+<div id="catalogList"></div></div>
+<div class="actions"><button id="saveAdmin">Salvar personalizações</button></div>
+</section>
+<section id="customer" class="page" hidden></section>
+</main><footer>Sanittize · Gestão de higienização</footer>
+<script src="/referencias.js"></script><script src="/app.js"></script></body></html>

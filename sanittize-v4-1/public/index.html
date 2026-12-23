@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sanittize | Atendimento</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="header-inner"><img src="/logo.png" alt="Sanittize"><div class="brand-info"><strong>Higienização e Desinfecção de Estofados</strong><span class="wellbeing">Saúde e bem-estar</span></div></div></header>
+<main class="workspace customer-home">
+<div class="intro"><div class="eyebrow">ATENDIMENTO</div><h1>Selecione os serviços e receba sua proposta.</h1></div>
+<div id="clientNotice" role="status"></div>
+<form id="requestForm">
+<section class="panel"><h2>Seus dados</h2><div class="grid">
+<label>Nome *<input id="cName" required autocomplete="name"></label><label>WhatsApp com DDD *<input id="cPhone" type="tel" required autocomplete="tel"></label>
+<label>Tipo de local<select id="cPlace"><option>Casa</option><option>Apartamento</option><option>Condomínio</option><option>Empresa</option><option>Hotel</option><option>Pousada</option><option>Outro</option></select></label>
+<label>Cidade *<input id="cCity" required></label><label class="wide">Endereço e número *<input id="cAddress" required></label>
+<label class="wide">Bairro<input id="cDistrict"></label>
+<div id="cCondoFields" class="grid wide" hidden><label class="wide">Nome do condomínio *<input id="cCondo"></label><label>Bloco *<input id="cBlock"></label><label>Número do apartamento *<input id="cApartment"></label></div>
+</div></section>
+<section class="panel"><h2>Serviços, combos e pacotes</h2><p class="muted">Marque as opções desejadas e adicione cada item à solicitação.</p>
+<div id="cChoices"></div>
+<div class="grid"><label>Quantidade<input id="cQty" type="number" value="1" min="1" max="10000"></label><label id="cSeatField" hidden>Lugares por veículo<input id="cSeats" type="number" value="1" min="1" max="1000"></label></div>
+<div class="section-head"><strong id="cPrice"></strong><button type="button" id="cAdd">+ Adicionar item</button></div><div id="cItems"></div>
+</section>
+<section class="panel"><h2>Pagamento</h2><label>Forma preferida<select id="cPayment"><option>Pix</option><option>Dinheiro</option><option>Débito</option><option>Crédito</option></select></label>
+<label class="check"><input id="cTravel" type="checkbox"> Incluir deslocamento <span id="cTravelLabel"></span></label>
+<p id="cDiscount" class="muted"></p><div class="total"><span>Estimativa</span><strong id="cTotal">R$ 0,00</strong></div>
+<label>Observações<textarea id="cNotes" rows="3"></textarea></label></section>
+<div class="actions"><button type="submit">Solicitar proposta pelo WhatsApp</button></div>
+</form></main><footer>Sanittize · Higienização de estofados</footer><script src="/referencias.js"></script><script src="/cliente.js"></script></body></html>
