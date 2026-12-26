@@ -56,21 +56,47 @@
     return s;
   }
   function vehicle(variant=''){
-    const v=norm(variant), bus=v.includes('onibus')||v.includes('micro'), van=v.includes('van')||v.includes('suv'), double=v.includes('2 piso')||v.includes('dois pisos')||v.includes('duplo');
-    let s='';
-    if(bus||van){
-      s+=path(`M24 72 V${double?23:38} Q24 ${double?18:32} 32 ${double?18:32} H135 Q144 ${double?18:32} 151 43 L160 59 V74Z`,mid);
-      const y=double?25:39;
-      for(let x=32;x<133;x+=19)s+=rect(x,y,15,13,2,white);
-      if(double)for(let x=32;x<133;x+=19)s+=rect(x,45,15,12,2,white);
-      s+=path('M139 39 L147 43 154 56 H139Z',white);
-      s+=line('M27 63 H156 M122 56 V71');
+    const v=norm(variant), hatch=v.includes('hatch'), pickup=v.includes('picape'),
+      suv=v.includes('suv'), van=v.includes('van'), micro=v.includes('micro'),
+      bus=v.includes('onibus'), double=bus&&(v.includes('dois')||v.includes('2 piso')||v.includes('duplo'));
+    let s='', wheels=[47,135], wheelY=74;
+    if(double||bus||micro||van){
+      const top=double?19:micro?31:van?33:27, left=micro?30:van?34:19, right=micro?150:van?147:161;
+      s+=path(`M${left} 73 V${top+6} Q${left} ${top} ${left+7} ${top} H${right-18} Q${right-10} ${top} ${right-6} ${top+10} L${right} 58 V74Z`,mid);
+      if(double){
+        for(let x=left+6;x<right-22;x+=18)s+=rect(x,top+5,14,13,2,white);
+        for(let x=left+6;x<right-22;x+=18)s+=rect(x,top+23,14,13,2,white);
+        s+=path(`M${right-18} 25 h7 l6 13 h-13Z`,white);
+      }else if(van){
+        s+=rect(left+7,top+7,28,18,3,white)+rect(left+40,top+7,25,18,3,white);
+        s+=path(`M${right-31} ${top+7} h14 l8 18 h-22Z`,white);
+      }else{
+        for(let x=left+6;x<right-23;x+=17)s+=rect(x,top+6,13,15,2,white);
+      }
+      if(!van)s+=path(`M${right-19} ${double?43:top+6} h7 l7 ${double?11:16} h-14Z`,white);
+      s+=line(`M${left+2} 63 H${right-2} M${right-24} 57 V72`);
+      if(van||micro)s+=line(`M${left+39} ${top+28} V70 h23 V${top+28}`,'stroke-width="1.1"');
+      wheels=van?[51,130]:micro?[47,132]:[39,139];
+    }else if(pickup){
+      s+=path('M19 64 V53 H69 L79 34 Q82 30 90 30 H110 Q118 30 124 40 L132 52 152 56 Q160 59 160 69 L156 75 H23Z',mid);
+      s+=path('M77 51 L85 37 Q87 35 92 35 H108 Q112 35 117 42 L123 51Z',white);
+      s+=line('M99 36 V51 M70 54 H129 M98 55 V70 M25 57 H63 M108 57 h8');
+      wheels=[44,136];
+    }else if(suv){
+      s+=path('M20 68 L22 43 Q23 36 30 35 L96 32 Q107 32 115 41 L130 52 150 56 Q159 58 160 70 L155 75 H24Z',mid);
+      s+=path('M30 51 L32 40 96 37 Q104 37 110 44 L117 51Z',white);
+      s+=line('M54 39 V51 M83 38 V51 M28 55 H126 M55 56 V70 M85 56 V70 M35 32 H94 M63 58 h8 M94 58 h8');
+      wheels=[45,136];
     }else{
-      s+=path('M19 66 Q20 58 31 56 L49 52 64 37 Q69 32 78 32 H105 Q112 32 119 39 L134 52 151 56 Q159 58 160 69 L156 75 H23Z',mid);
-      s+=path('M58 51 L70 39 Q73 37 79 37 H103 Q108 37 113 42 L122 51Z',white);
-      s+=line('M88 38 V51 M51 55 H128 M86 55 V70 M119 57 h7 M63 57 h7');
+      const rear=hatch?'M20 66 L23 48 39 35 Q44 31 53 31 H99':'M19 66 Q20 58 31 56 L43 53 62 37 Q68 32 78 32 H105';
+      const roof=hatch?' Q108 31 116 40 L130 52':' Q112 32 119 39 L134 52';
+      const front=hatch?' 151 56 Q159 58 160 69 L156 75 H23Z':' 151 56 Q159 58 160 69 L156 75 H23Z';
+      s+=path(rear+roof+front,mid);
+      s+=path(hatch?'M33 50 L44 38 Q48 36 55 36 H98 Q104 36 110 42 L119 51Z':'M52 51 L70 39 Q73 37 79 37 H103 Q108 37 113 42 L122 51Z',white);
+      s+=line(hatch?'M76 37 V51 M28 55 H128 M76 55 V70 M96 57 h7':'M88 38 V51 M44 55 H128 M86 55 V70 M119 57 h7 M63 57 h7');
+      if(!hatch)s+=line('M23 55 L44 53','stroke-width="1.3"');
     }
-    [48,136].forEach(x=>{s+=`<circle cx="${x}" cy="74" r="10" fill="${ink}"/><circle cx="${x}" cy="74" r="4" fill="${white}" stroke="${ink}"/>`});
+    wheels.forEach(x=>{s+=`<circle cx="${x}" cy="${wheelY}" r="10" fill="${ink}"/><circle cx="${x}" cy="${wheelY}" r="4" fill="${white}" stroke="${ink}"/>`});
     return s;
   }
   function auditorium(){
