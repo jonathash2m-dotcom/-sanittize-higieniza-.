@@ -55,6 +55,67 @@
     s+=path(`M${right-4} 49 Q${right-4} 44 ${right+1} 43 L${right+10} 42 Q${right+15} 43 ${right+15} 49 L${right+11} 71 L${right-4} 76Z`,mid);
     return s;
   }
+  function sofaModel(variant=''){
+    const v=norm(variant);
+    if(!v||v==='sofas'||v==='fixo')return seat('sofa');
+    // Coordinates describe the furniture in plan and project it into the drawing.
+    const point=(x,y,z)=>[22+x+.32*y,96-.48*y-z];
+    const polygon=(points,fill)=>path('M'+points.map(p=>point(...p).map(n=>n.toFixed(1)).join(' ')).join(' L')+'Z',fill);
+    const box=(x,y,w,d,z,h,top=light)=>{
+      let a=[x,y,z+h],b=[x+w,y,z+h],c=[x+w,y+d,z+h],e=[x,y+d,z+h];
+      return polygon([[x+w,y,z],[x+w,y+d,z],c,b],shade)+
+        polygon([[x,y,z],[x+w,y,z],b,a],mid)+polygon([a,b,c,e],top);
+    };
+    const arrow=(x,y)=>{let [a,b]=point(x,y,1);return line(`M${a} ${b} l-7 7 m0 -5 v5 h5`,'stroke-width="1.5"')};
+    let s='';
+    if(v.includes('cama')){
+      const w=v.includes('solteiro')?66:108, x=(110-w)/2;
+      s+=box(x,0,w,90,4,6,mid);
+      s+=box(x,82,w,9,10,18,mid);
+      s+=box(x+3,3,w-6,77,10,7,light);
+      s+=polygon([[x+4,40,17.2],[x+w-4,40,17.2],[x+w-4,41,17.2],[x+4,41,17.2]],mid);
+      return s;
+    }
+    const cornerL=v.includes('canto em l'), cornerU=v.includes('canto em u'),
+      chaise=v.includes('chaise'), modular=v.includes('modular'), recline=v.includes('reclinavel'),
+      pull=v.includes('retrat');
+    if(cornerL||cornerU||chaise){
+      s+=box(0,43,110,48,4,9,mid);
+      s+=box(0,0,34,43,4,9,mid);
+      if(cornerU)s+=box(76,0,34,43,4,9,mid);
+      s+=box(0,78,110,13,13,17,mid);
+      for(let i=0;i<3;i++)s+=box(3+i*35,46,33,30,13,6);
+      s+=box(3,3,28,41,13,6);
+      if(cornerL||cornerU)s+=box(0,0,9,77,13,13,mid);
+      else s+=box(0,59,9,19,13,13,mid);
+      if(cornerU){s+=box(79,3,28,41,13,6);s+=box(101,0,9,77,13,13,mid)}
+      else s+=box(101,47,9,31,13,13,mid);
+      if(chaise)s+=polygon([[3,42,19.1],[31,42,19.1],[31,43,19.1],[3,43,19.1]],mid);
+      return s;
+    }
+    if(modular){
+      for(let i=0;i<3;i++){
+        let x=i*37;
+        s+=box(x,38,34,49,4,9,mid);
+        s+=box(x+1,73,32,13,13,17,mid);
+        s+=box(x+2,40,30,31,13,6);
+      }
+      return s;
+    }
+    if(recline||pull){
+      const front=pull?12:23;
+      s+=box(3,front,104,65-front+21,4,9,mid);
+      if(recline){
+        s+=polygon([[4,69,13],[106,69,13],[106,91,28],[4,91,28]],mid);
+        s+=polygon([[4,91,28],[106,91,28],[106,91,23],[4,91,23]],shade);
+      }else s+=box(3,73,104,13,13,17,mid);
+      for(let i=0;i<3;i++)s+=box(10+i*30,front+3,28,68-front,13,6);
+      s+=box(0,front+7,10,72-front,13,12,mid)+box(100,front+7,10,72-front,13,12,mid);
+      if(pull)s+=arrow(55,front);
+      return s;
+    }
+    return seat('sofa',variant);
+  }
   function vehicle(variant=''){
     const v=norm(variant), hatch=v.includes('hatch'), pickup=v.includes('picape'),
       suv=v.includes('suv'), van=v.includes('van'), micro=v.includes('micro'),
@@ -114,7 +175,7 @@
       let i=sizes.findIndex(x=>norm(x)===v);
       let m=services.findIndex(x=>norm(x)===v);
       content=mattress(i<0?100:[68,78,98,111,125][i],m);
-    }else if(c==='sofas')content=seat('sofa',value);
+    }else if(c==='sofas')content=kind==='model'?sofaModel(value):seat('sofa',value);
     else if(c==='poltronas')content=seat('armchair',value);
     else if(c==='cadeiras')content=seat('chair',value);
     else if(c==='veiculos')content=vehicle(value);
