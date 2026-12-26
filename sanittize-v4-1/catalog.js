@@ -51,8 +51,6 @@ function seedCatalog(){
       unit:category==='Veículos'&&/ônibus/i.test(model)?'veículo':'unidade',
       seats:category==='Veículos'&&/ônibus|van/i.test(model)
     });
-  rows.push({id:'combo-inicial',category:'Combos',model:'Combo sofá e cadeiras',size:'1 sofá + 4 cadeiras',service:'Higienização completa',components:'1 sofá e 4 cadeiras',price:null,unit:'combo',seats:false});
-  rows.push({id:'pacote-inicial',category:'Pacotes',model:'Pacote residencial',size:'1 sofá + 1 colchão',service:'Higienização completa',components:'1 sofá e 1 colchão',price:null,unit:'pacote',seats:false});
   return rows;
 }
 module.exports={seedCatalog};
