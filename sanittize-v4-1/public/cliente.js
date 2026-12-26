@@ -71,4 +71,4 @@ $('requestForm').onsubmit=e=>{
   window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank','noopener');
   message('Confira a mensagem no WhatsApp e envie para solicitar a proposta.');
 };
-fetch('/api/catalogo').then(r=>r.json()).then(result=>{data=result;$('cCity').value=data.settings.city;$('cTravelLabel').textContent='('+brl(data.settings.travel)+')';choices();renderItems()}).catch(()=>message('Não foi possível carregar o catálogo.'));
+fetch('/api/catalogo').then(r=>r.json()).then(result=>{data=result;data.catalog=data.catalog.filter(r=>!['Combos','Pacotes'].includes(r.category));$('cCity').value=data.settings.city;$('cTravelLabel').textContent='('+brl(data.settings.travel)+')';choices();renderItems()}).catch(()=>message('Não foi possível carregar o catálogo.'));

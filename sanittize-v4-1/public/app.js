@@ -21,7 +21,7 @@ function navigate(p){page=p;document.querySelectorAll('.page').forEach(n=>n.hidd
 }
 function catalogCascade(changed){
   const cat=$('category'),model=$('model'),size=$('size'),service=$('service');
-  if(changed==='all')options(cat,unique(db.catalog.map(r=>r.category)),cat.value);
+  if(changed==='all')options(cat,unique(db.catalog.filter(r=>!['Combos','Pacotes'].includes(r.category)).map(r=>r.category)),cat.value);
   let rows=db.catalog.filter(r=>r.category===cat.value);
   options(model,unique(rows.map(r=>r.model)),changed!=='category'?model.value:undefined);
   rows=rows.filter(r=>r.model===model.value);
