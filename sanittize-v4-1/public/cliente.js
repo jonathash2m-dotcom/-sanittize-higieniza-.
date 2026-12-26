@@ -15,8 +15,8 @@ function choices(){
       group.append(MattressReferences.categoryGroup(values,pick[key],v=>{pick[key]=v;keys.slice(index+1).forEach(k=>delete pick[k]);choices()}));
       box.append(group);rows=rows.filter(r=>r[key]===pick[key]);return;
     }
-    if(pick.category==='Colchões'&&(key==='size'||key==='service')){
-      group.append(MattressReferences.group(key,values,pick[key],v=>{pick[key]=v;keys.slice(index+1).forEach(k=>delete pick[k]);choices()}));
+    if(key!=='category'){
+      group.append(MattressReferences.group(key,values,pick[key],v=>{pick[key]=v;keys.slice(index+1).forEach(k=>delete pick[k]);choices()},pick.category));
       box.append(group);rows=rows.filter(r=>r[key]===pick[key]);return;
     }
     values.forEach(v=>{const l=el('label',undefined,'choice'),i=el('input');i.type='radio';i.name='c-'+key;i.checked=pick[key]===v;

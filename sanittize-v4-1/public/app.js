@@ -38,8 +38,8 @@ function renderCatalogChoices(){
       group.append(MattressReferences.categoryGroup([...$(id).options].map(o=>o.value),$(id).value,v=>{$(id).value=v;$(id).dispatchEvent(new Event('change'))}));
       box.append(group);continue;
     }
-    if($('category').value==='Colchões'&&(id==='size'||id==='service')){
-      group.append(MattressReferences.group(id,[...$(id).options].map(o=>o.value),$(id).value,v=>{$(id).value=v;$(id).dispatchEvent(new Event('change'))}));
+    if(id!=='category'){
+      group.append(MattressReferences.group(id,[...$(id).options].map(o=>o.value),$(id).value,v=>{$(id).value=v;$(id).dispatchEvent(new Event('change'))},$('category').value));
       box.append(group);continue;
     }
     const chips=el('div',undefined,'choices');
