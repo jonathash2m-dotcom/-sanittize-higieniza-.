@@ -55,6 +55,39 @@
     s+=path(`M${right-4} 49 Q${right-4} 44 ${right+1} 43 L${right+10} 42 Q${right+15} 43 ${right+15} 49 L${right+11} 71 L${right-4} 76Z`,mid);
     return s;
   }
+  function chairDrawing(variant='',kind=''){
+    const v=norm(variant), stool=v.includes('banqueta'), office=v.includes('escritorio'),
+      swivel=v.includes('giratoria'), desk=office||swivel;
+    const seatOnly=v.includes('somente assento'), both=v.includes('assento e encosto'),
+      full=kind==='service'&&!seatOnly&&!both, service=kind==='service';
+    const seatFill=service?mid:light, backFill=service?(seatOnly?white:mid):light;
+    let s='';
+    if(desk){
+      s+=path('M87 66 V83 L62 91 64 95 88 88 113 95 116 91 93 83 V66Z',shade);
+      s+=line('M89 85 L88 99 M89 85 L72 79 M89 85 L105 79','stroke-width="3"');
+      [[63,96],[114,96],[88,100],[71,80],[106,80]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="2.8" fill="${ink}"/>`});
+    }else{
+      s+=path(stool?'M57 60 L62 94 M103 60 L110 94 M70 66 L74 101 M118 62 L124 96':
+        'M57 59 L63 94 M102 58 L108 94 M72 67 L76 101 M119 63 L124 96','none','stroke-width="3"');
+      if(stool)s+=line('M64 81 L74 88 121 83 M74 88 L110 76','stroke-width="2"');
+    }
+    if(!stool){
+      const top=swivel?10:office?21:22;
+      s+=path(`M57 52 L55 ${top+5} Q55 ${top} 61 ${top} L102 ${top-3} Q109 ${top-3} 110 ${top+4} L114 50Z`,backFill);
+      s+=line(`M61 ${top+6} L102 ${top+3}`,'stroke-width="1"');
+      if(swivel)s+=line(`M64 ${top+12} L104 ${top+9} M65 ${top+18} L105 ${top+15}`,'stroke-width="1"');
+      if(full)s+=path(`M102 ${top-3} Q112 ${top-3} 114 ${top+4} L118 48 112 51 110 ${top+4}Z`,shade);
+    }
+    s+=path('M54 58 L69 48 116 46 126 56 110 68 58 69Z',seatFill);
+    s+=path('M58 65 L110 64 126 55 V63 L111 73 58 72Z',service&&full?shade:mid);
+    s+=line('M62 59 L108 58 118 51','stroke-width="1"');
+    if(swivel){
+      s+=path('M53 57 V44 L64 40 M113 61 L115 44 125 41','none','stroke-width="3"');
+      s+=line('M52 44 L64 40 M114 44 L126 40','stroke-width="4"');
+    }
+    if(v.includes('almofada'))s+=line('M63 49 L103 47 M63 55 L108 53','stroke-width="1.3"');
+    return s;
+  }
   function sofaModel(variant=''){
     const v=norm(variant);
     if(!v||v==='sofas'||v==='fixo')return seat('sofa');
@@ -177,7 +210,7 @@
       content=mattress(i<0?100:[68,78,98,111,125][i],m);
     }else if(c==='sofas')content=kind==='model'?sofaModel(value):seat('sofa',value);
     else if(c==='poltronas')content=seat('armchair',value);
-    else if(c==='cadeiras')content=seat('chair',value);
+    else if(c==='cadeiras')content=chairDrawing(value,kind);
     else if(c==='veiculos')content=vehicle(value);
     else if(c.includes('empresa')||c.includes('auditor'))content=auditorium();
     else if(c==='combos'||c==='pacotes')content=`<g transform="translate(-4 8) scale(.72)">${seat('sofa')}</g><g transform="translate(89 30) scale(.6)">${seat('chair')}</g>`;
