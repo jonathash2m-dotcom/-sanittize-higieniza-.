@@ -58,6 +58,22 @@
   function chairDrawing(variant='',kind=''){
     const v=norm(variant), stool=v.includes('banqueta'), office=v.includes('escritorio'),
       swivel=v.includes('giratoria'), desk=office||swivel;
+    if(kind==='model'&&(v.includes('estofada')||v.includes('almofadas'))){
+      const loose=v.includes('almofadas');
+      let s=path('M57 60 L63 94 M103 58 L108 94 M72 67 L76 101 M119 63 L124 96','none','stroke-width="3"');
+      if(loose){
+        s+=path('M56 52 L54 20 110 16 115 51 M61 49 L60 26 105 23 109 48','none','stroke-width="2.5"');
+        s+=path('M63 45 Q60 34 64 25 Q83 28 103 22 Q109 33 107 43 Q85 42 63 45Z',mid);
+        s+=path('M55 58 Q64 48 71 48 L114 46 Q124 49 126 56 Q117 67 109 69 L58 69 Q53 65 55 58Z',light);
+        s+=line('M61 64 Q83 67 108 64 L121 56','stroke-width="1"');
+      }else{
+        s+=path('M56 52 L54 27 Q53 18 62 17 L103 14 Q112 14 113 23 L117 50Z',mid);
+        s+=path('M62 45 L60 26 Q60 22 65 22 L102 19 Q107 19 108 24 L111 44Z',light);
+        s+=path('M54 57 L70 47 116 45 126 55 111 68 58 70Z',light);
+      }
+      s+=path('M58 68 L110 66 126 55 V63 L111 73 58 73Z',mid);
+      return s;
+    }
     const seatOnly=v.includes('somente assento'), both=v.includes('assento e encosto'),
       full=kind==='service'&&!seatOnly&&!both, service=kind==='service';
     const seatFill=service?mid:light, backFill=service?(seatOnly?white:mid):light;
